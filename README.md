@@ -19,6 +19,17 @@ Docs: [Architecture](docs/ARCHITECTURE.md), [Deployment](docs/DEPLOYMENT.md), [S
 
 ## Installation
 
+**New site (recommended):**
+
+```bash
+composer create-project crom/starter my-site
+cd my-site
+php artisan crom:make-user
+php artisan serve
+```
+
+**Existing Laravel app:**
+
 ```bash
 composer require crom/crom:^1.0
 php artisan crom:install

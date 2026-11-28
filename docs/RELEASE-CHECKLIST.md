@@ -43,10 +43,12 @@ Enable: Issues, Discussions (optional), **Private vulnerability reporting**
 2. Package name must be `crom/crom` (matches `composer.json`)
 3. Add Packagist GitHub Service / webhook so tags auto-update
 
-### 3. Optional follow-up repos (not in this folder yet)
+### 3. Starter + optional follow-ups
 
-- `crom/example-addon` — split from `packages/crom-example-addon`
-- `crom/starter` — `composer create-project` Laravel + Crom skeleton
+- [x] **`crom/starter`** prepared at `/Users/cedricchetty/Documents/cms/crom-starter`
+  - Create GitHub repo `cedricchetty/crom-starter`, push, submit Packagist as `crom/starter`
+  - Requires `crom/crom` on Packagist first (or temporarily use a VCS repository)
+- [ ] `crom/example-addon` — split from `packages/crom-example-addon`
 
 ### 4. Docs site (after domain / Pages decision)
 
@@ -55,11 +57,10 @@ Enable: Issues, Discussions (optional), **Private vulnerability reporting**
 
 ### 5. First announcement
 
-Use drafts in `docs/launch/` after the Packagist package resolves:
+Use drafts in `docs/launch/` after the Packagist packages resolve:
 
 ```bash
-composer require crom/crom:^1.0
-php artisan crom:install
+composer create-project crom/starter my-site
 ```
 
 ### 6. Post-publish smoke
