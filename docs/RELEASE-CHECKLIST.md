@@ -17,7 +17,8 @@ Owner actions you must do; agent-prepared items are checked.
 
 ## Decisions still needed from you
 
-- [x] GitHub remote detected: `https://github.com/cedricchetty/Crom.git` (composer homepage/support updated).
+- [x] GitHub org remote: `https://github.com/Crom-CMS/Crom` (public).
+- [x] Tag `v1.0.1` pushed.
 - [ ] Confirm **author** email on Packagist (currently `cedricchetty25@gmail.com`).
 - [ ] Domain for docs/marketing (optional for first tag).
 - [ ] Docs site: VitePress on GitHub Pages *(recommended)* vs Crom dogfood on cPanel.
@@ -27,27 +28,19 @@ Owner actions you must do; agent-prepared items are checked.
 
 ### 1. GitHub repository
 
-```bash
-cd /Users/cedricchetty/Documents/cms/Crom
-git push -u origin main
-git tag v1.0.1
-git push origin v1.0.1
-```
-
-Enable: Issues, Discussions (optional), **Private vulnerability reporting**  
-(Settings → Code security → Private vulnerability reporting).
+- [x] `Crom-CMS/Crom` public + `v1.0.1` tagged
+- [ ] Enable **Private vulnerability reporting** (Settings → Code security)
 
 ### 2. Packagist
 
-1. https://packagist.org/packages/submit — submit `https://github.com/OWNER/crom`
+1. https://packagist.org/packages/submit — submit `https://github.com/Crom-CMS/Crom`
 2. Package name must be `crom/crom` (matches `composer.json`)
-3. Add Packagist GitHub Service / webhook so tags auto-update
+3. Enable GitHub sync / webhook so tags auto-update
 
 ### 3. Starter + optional follow-ups
 
-- [x] **`crom/starter`** prepared at `/Users/cedricchetty/Documents/cms/crom-starter`
-  - Create GitHub repo `cedricchetty/crom-starter`, push, submit Packagist as `crom/starter`
-  - Requires `crom/crom` on Packagist first (or temporarily use a VCS repository)
+- [x] **`crom/starter`** at `/Users/cedricchetty/Documents/cms/crom-starter` → GitHub `Crom-CMS/crom-starter`
+  - Submit Packagist as `crom/starter` **after** `crom/crom` is live
 - [ ] `crom/example-addon` — split from `packages/crom-example-addon`
 
 ### 4. Docs site (after domain / Pages decision)

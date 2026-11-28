@@ -5,12 +5,12 @@
     "version": "1.0.1",
     "license": "MIT",
     "keywords": ["laravel", "cms", "flat-file", "control-panel"],
-    "homepage": "https://github.com/cedricchetty/Crom",
+    "homepage": "https://github.com/Crom-CMS/Crom",
     "support": {
-        "issues": "https://github.com/cedricchetty/Crom/issues",
-        "source": "https://github.com/cedricchetty/Crom",
-        "docs": "https://github.com/cedricchetty/Crom#readme",
-        "security": "https://github.com/cedricchetty/Crom/security/advisories"
+        "issues": "https://github.com/Crom-CMS/Crom/issues",
+        "source": "https://github.com/Crom-CMS/Crom",
+        "docs": "https://github.com/Crom-CMS/Crom#readme",
+        "security": "https://github.com/Crom-CMS/Crom/security/advisories"
     },
     "authors": [
         {

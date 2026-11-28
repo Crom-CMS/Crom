@@ -5,7 +5,7 @@ Thanks for helping improve Crom. This package targets Laravel 11/12 on shared ho
 ## Development setup
 
 ```bash
-git clone https://github.com/cedricchetty/Crom.git
+git clone https://github.com/Crom-CMS/Crom.git
 cd Crom
 composer install
 composer test

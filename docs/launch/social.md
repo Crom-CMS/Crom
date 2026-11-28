@@ -4,4 +4,4 @@ Shared-hosting friendly: no Node on the server, optional DB driver, Livewire CP,
 
 composer require crom/crom:^1.0 && php artisan crom:install
 
-GitHub: https://github.com/cedricchetty/Crom
+GitHub: https://github.com/Crom-CMS/Crom
