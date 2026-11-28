@@ -1,0 +1,4 @@
+<figure class="mx-auto max-w-5xl px-6 py-12">
+    {{ if image }}<img src="{{ image:url }}" alt="{{ caption }}" class="w-full rounded-lg object-cover">{{ /if }}
+    {{ if caption }}<figcaption class="mt-3 text-center text-sm text-zinc-500">{{ caption }}</figcaption>{{ /if }}
+</figure>

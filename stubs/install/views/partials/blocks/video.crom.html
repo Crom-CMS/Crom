@@ -1,0 +1,8 @@
+<section class="mx-auto max-w-3xl px-6 py-12">
+    {{ if video }}
+        <div class="aspect-video overflow-hidden rounded-lg bg-zinc-900 ring-1 ring-zinc-200">
+            <iframe src="{{ video:embed_url ?? video:url ?? video }}" title="{{ caption ?? 'Video' }}" class="h-full w-full" allowfullscreen loading="lazy"></iframe>
+        </div>
+    {{ /if }}
+    {{ if caption }}<p class="mt-3 text-center text-sm text-zinc-500">{{ caption }}</p>{{ /if }}
+</section>

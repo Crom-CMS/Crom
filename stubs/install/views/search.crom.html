@@ -1,0 +1,24 @@
+<section class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="text-3xl font-semibold tracking-tight">Search</h1>
+    <form action="/search" method="get" role="search" class="mt-6 flex gap-2">
+        <label for="q" class="sr-only">Query</label>
+        <input id="q" type="search" name="q" value="{{ get:q }}" class="flex-1 rounded-md border border-zinc-300 px-3 py-2" placeholder="Search the site…">
+        <button type="submit" class="rounded-md bg-zinc-900 px-4 py-2 text-white">Search</button>
+    </form>
+
+    {{ search:results query="{get:q}" paginate="10" }}
+        {{ if no_results }}
+            <p class="mt-8 text-zinc-600">{{ if search_query }}No results for “{{ search_query }}”.{{ else }}Type a query to search.{{ /if }}</p>
+        {{ else }}
+            <p class="mt-6 text-sm text-zinc-500">{{ total_results }} result{{ if total_results != 1 }}s{{ /if }}</p>
+            <ul class="mt-4 space-y-6">
+                {{ results }}
+                    <li>
+                        <a href="{{ url }}" class="text-lg font-medium text-indigo-700 hover:underline">{{ title }}</a>
+                        <p class="mt-1 text-sm text-zinc-600">{{ snippet }}</p>
+                    </li>
+                {{ /results }}
+            </ul>
+        {{ /if }}
+    {{ /search:results }}
+</section>

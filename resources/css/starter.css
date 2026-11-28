@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Starter front-end theme. Built with `npm run build:starter` in packages/crom.
+   Publish to public/vendor/crom/starter.css (crom:install / vendor:publish --tag=crom-assets).
+   To use your own Tailwind build, replace the stylesheet link in layout.crom.html. */

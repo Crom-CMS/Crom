@@ -1,0 +1,12 @@
+<section class="mx-auto max-w-5xl px-6 py-12">
+    {{ if heading }}<h2 class="mb-8 text-3xl font-bold tracking-tight text-zinc-900">{{ heading }}</h2>{{ /if }}
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {{ cards }}
+            <article class="rounded-lg bg-zinc-50 p-6 ring-1 ring-zinc-200">
+                {{ if image }}<img src="{{ image:url }}" alt="" class="mb-4 aspect-video w-full rounded-md object-cover">{{ /if }}
+                {{ if title }}<h3 class="text-lg font-semibold text-zinc-900">{{ title }}</h3>{{ /if }}
+                {{ if text }}<p class="mt-2 text-sm text-zinc-600">{{ text }}</p>{{ /if }}
+            </article>
+        {{ /cards }}
+    </div>
+</section>

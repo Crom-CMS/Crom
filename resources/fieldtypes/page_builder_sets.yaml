@@ -1,0 +1,220 @@
+hero:
+  display: Hero
+  fields:
+    - handle: heading
+      field:
+        type: text
+        display: Heading
+        validate: [required]
+    - handle: text
+      field:
+        type: textarea
+        display: Text
+    - handle: image
+      field:
+        type: assets
+        display: Image
+        max_files: 1
+    - handle: button_label
+      field:
+        type: text
+        display: Button label
+    - handle: button_url
+      field:
+        type: text
+        display: Button URL
+
+text:
+  display: Text
+  fields:
+    - handle: content
+      field:
+        type: rich_text
+        display: Content
+
+image:
+  display: Image
+  fields:
+    - handle: image
+      field:
+        type: assets
+        display: Image
+        max_files: 1
+        validate: [required]
+    - handle: caption
+      field:
+        type: text
+        display: Caption
+
+image_text:
+  display: Image + text
+  fields:
+    - handle: image
+      field:
+        type: assets
+        display: Image
+        max_files: 1
+    - handle: content
+      field:
+        type: rich_text
+        display: Content
+    - handle: image_position
+      field:
+        type: button_group
+        display: Image position
+        options:
+          left: Left
+          right: Right
+        default: left
+
+columns:
+  display: Columns
+  fields:
+    - handle: columns
+      field:
+        type: grid
+        display: Columns
+        add_row: Add column
+        fields:
+          - handle: content
+            field:
+              type: rich_text
+              display: Content
+
+cta:
+  display: Call to action
+  fields:
+    - handle: heading
+      field:
+        type: text
+        display: Heading
+    - handle: text
+      field:
+        type: textarea
+        display: Text
+    - handle: button_label
+      field:
+        type: text
+        display: Button label
+    - handle: button_url
+      field:
+        type: text
+        display: Button URL
+
+cards:
+  display: Cards
+  fields:
+    - handle: heading
+      field:
+        type: text
+        display: Heading
+    - handle: cards
+      field:
+        type: grid
+        display: Cards
+        add_row: Add card
+        fields:
+          - handle: title
+            field:
+              type: text
+              display: Title
+          - handle: text
+            field:
+              type: textarea
+              display: Text
+          - handle: image
+            field:
+              type: assets
+              display: Image
+              max_files: 1
+
+faq:
+  display: FAQ
+  fields:
+    - handle: heading
+      field:
+        type: text
+        display: Heading
+    - handle: items
+      field:
+        type: grid
+        display: Questions
+        add_row: Add question
+        fields:
+          - handle: question
+            field:
+              type: text
+              display: Question
+          - handle: answer
+            field:
+              type: textarea
+              display: Answer
+
+testimonials:
+  display: Testimonials
+  fields:
+    - handle: items
+      field:
+        type: grid
+        display: Testimonials
+        add_row: Add testimonial
+        fields:
+          - handle: quote
+            field:
+              type: textarea
+              display: Quote
+          - handle: name
+            field:
+              type: text
+              display: Name
+          - handle: role
+            field:
+              type: text
+              display: Role
+
+gallery:
+  display: Gallery
+  fields:
+    - handle: images
+      field:
+        type: assets
+        display: Images
+
+video:
+  display: Video
+  fields:
+    - handle: video
+      field:
+        type: video
+        display: Video URL
+    - handle: caption
+      field:
+        type: text
+        display: Caption
+
+form:
+  display: Form
+  fields:
+    - handle: heading
+      field:
+        type: text
+        display: Heading
+    - handle: handle
+      field:
+        type: text
+        display: Form handle
+        instructions: The handle of a form created under Tools → Forms (e.g. contact).
+        validate: [required]
+
+spacer:
+  display: Spacer
+  fields:
+    - handle: size
+      field:
+        type: button_group
+        display: Size
+        options:
+          sm: Small
+          md: Medium
+          lg: Large
+        default: md

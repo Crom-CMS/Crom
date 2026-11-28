@@ -1,0 +1,222 @@
+title: SEO
+tabs:
+  main:
+    title: Meta
+    fields:
+      - handle: site_name
+        field:
+          type: text
+          display: Site name
+          instructions: Used in the title pattern and og:site_name. Defaults to the app name.
+      - handle: title_pattern
+        field:
+          type: text
+          display: Title pattern
+          instructions: 'Placeholders: {title}, {site_name}.'
+          placeholder: '{title} | {site_name}'
+      - handle: description
+        field:
+          type: textarea
+          display: Default description
+          counter: 160
+      - handle: image
+        field:
+          type: assets
+          display: Default social image
+          max_files: 1
+  og_images:
+    title: Social images
+    fields:
+      - handle: og_enabled
+        field:
+          type: toggle
+          display: Generate social images
+          instructions: GD-based 1200×630 Open Graph images when no SEO or featured image is set.
+          default: true
+      - handle: og_image_order
+        field:
+          type: text
+          display: Image fallback order
+          instructions: 'Comma-separated: seo_image, featured, generated, default'
+          placeholder: 'seo_image, featured, generated, default'
+      - handle: og_background_color
+        field:
+          type: color
+          display: Background colour
+          width: 50
+      - handle: og_title_color
+        field:
+          type: color
+          display: Title colour
+          width: 50
+      - handle: og_title_size
+        field:
+          type: integer
+          display: Title size
+          width: 50
+      - handle: og_padding
+        field:
+          type: integer
+          display: Padding
+          width: 50
+      - handle: og_background_image
+        field:
+          type: assets
+          display: Background image
+          max_files: 1
+      - handle: og_logo
+        field:
+          type: assets
+          display: Logo
+          max_files: 1
+      - handle: og_show_entry_image
+        field:
+          type: toggle
+          display: Include entry image
+          default: true
+      - handle: og_collections
+        field:
+          type: grid
+          display: Per-collection overrides
+          fields:
+            - handle: collection
+              field: { type: text, display: Collection handle }
+            - handle: background_color
+              field: { type: color, display: Background }
+            - handle: title_color
+              field: { type: color, display: Title colour }
+            - handle: title_size
+              field: { type: integer, display: Title size }
+            - handle: padding
+              field: { type: integer, display: Padding }
+            - handle: background_image
+              field: { type: assets, display: Background image, max_files: 1 }
+            - handle: logo
+              field: { type: assets, display: Logo, max_files: 1 }
+            - handle: show_entry_image
+              field: { type: toggle, display: Include entry image }
+  social:
+    title: Social & verification
+    fields:
+      - handle: twitter_handle
+        field:
+          type: text
+          display: X / Twitter handle
+          placeholder: '@example'
+      - handle: google_verification
+        field:
+          type: text
+          display: Google site verification
+          width: 50
+      - handle: bing_verification
+        field:
+          type: text
+          display: Bing site verification
+          width: 50
+  robots:
+    title: Indexing
+    fields:
+      - handle: noindex_site
+        field:
+          type: toggle
+          display: Discourage search engines
+          instructions: Adds noindex, nofollow to every page and disallows everything in robots.txt. Useful for staging sites.
+      - handle: robots
+        field:
+          type: textarea
+          display: robots.txt
+          instructions: Leave empty to allow everything and link the sitemap.
+          rows: 10
+  branding:
+    title: Branding
+    fields:
+      - handle: theme_color
+        field:
+          type: color
+          display: Theme colour
+          instructions: Browser chrome and PWA theme colour.
+      - handle: background_color
+        field:
+          type: color
+          display: Manifest background
+      - handle: favicon
+        field:
+          type: assets
+          display: Favicon
+          max_files: 1
+      - handle: favicon_192
+        field:
+          type: assets
+          display: Icon 192×192
+          max_files: 1
+          width: 50
+      - handle: favicon_512
+        field:
+          type: assets
+          display: Icon 512×512
+          max_files: 1
+          width: 50
+      - handle: logo
+        field:
+          type: assets
+          display: Organization logo
+          max_files: 1
+      - handle: organization_type
+        field:
+          type: select
+          display: Organization type
+          options:
+            Organization: Organization
+            LocalBusiness: LocalBusiness
+          default: Organization
+      - handle: phone
+        field:
+          type: text
+          display: Phone
+          width: 50
+      - handle: address
+        field:
+          type: textarea
+          display: Address
+          width: 50
+      - handle: opening_hours
+        field:
+          type: list
+          display: Opening hours
+          instructions: 'One entry per day, e.g. Mo-Fr 09:00-17:00'
+      - handle: same_as
+        field:
+          type: list
+          display: Social profiles
+          instructions: Full URLs used as schema.org sameAs.
+  tracking:
+    title: Tracking & cookies
+    fields:
+      - handle: tracking_head
+        field:
+          type: html
+          display: Head scripts (analytics)
+          instructions: Injected after analytics consent. Wrap marketing tags in data-crom-consent="marketing".
+      - handle: tracking_body
+        field:
+          type: html
+          display: Body scripts (analytics)
+          instructions: Same consent rule as head scripts.
+      - handle: tracking_marketing_head
+        field:
+          type: html
+          display: Marketing head scripts
+      - handle: tracking_marketing_body
+        field:
+          type: html
+          display: Marketing body scripts
+      - handle: cookie_consent
+        field:
+          type: toggle
+          display: Cookie consent banner
+      - handle: cookie_message
+        field:
+          type: textarea
+          display: Consent message
+          instructions: Shown in the banner. Leave empty for the default.
+

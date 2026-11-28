@@ -1,0 +1,71 @@
+{
+    "name": "crom/crom",
+    "description": "Crom: a flat-file-first CMS for Laravel.",
+    "type": "library",
+    "version": "1.0.1",
+    "license": "MIT",
+    "keywords": ["laravel", "cms", "flat-file", "control-panel"],
+    "homepage": "https://github.com/cedricchetty/Crom",
+    "support": {
+        "issues": "https://github.com/cedricchetty/Crom/issues",
+        "source": "https://github.com/cedricchetty/Crom",
+        "docs": "https://github.com/cedricchetty/Crom#readme",
+        "security": "https://github.com/cedricchetty/Crom/security/advisories"
+    },
+    "authors": [
+        {
+            "name": "Cedric Chetty",
+            "email": "cedricchetty25@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0|^12.0",
+        "league/commonmark": "^2.4",
+        "livewire/livewire": "^4.0",
+        "symfony/process": "^7.0",
+        "symfony/yaml": "^7.0",
+        "webonyx/graphql-php": "^15.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Crom\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Crom\\Tests\\": "tests/",
+            "CromExample\\": "../crom-example-addon/src/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "format": "vendor/bin/pint"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Crom\\CromServiceProvider"
+            ],
+            "aliases": {
+                "Crom": "Crom\\Facades\\Crom"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

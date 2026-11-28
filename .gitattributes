@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+
+/.github export-ignore
+/tests export-ignore
+/docs/launch export-ignore
+/phpunit.xml export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/tailwind.config.js export-ignore
+/tailwind.starter.config.js export-ignore
+/.editorconfig export-ignore
+/.gitattributes export-ignore

@@ -1,0 +1,32 @@
+title: Page
+tabs:
+  main:
+    title: Content
+    fields:
+      - handle: title
+        field:
+          type: text
+          display: Title
+          validate: [required]
+      - handle: blocks
+        field:
+          type: page_builder
+          display: Blocks
+          instructions: Build the page with sections. Leave empty to use the markdown content below.
+      - handle: content
+        field:
+          type: markdown
+          display: Content
+          instructions: Optional fallback when no blocks are set.
+  sidebar:
+    title: Sidebar
+    fields:
+      - handle: template
+        field:
+          type: select
+          display: Template
+          instructions: Leave empty for the default page template.
+          placeholder: Default
+          options:
+            home: Home
+            blog/index: Blog listing

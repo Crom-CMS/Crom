@@ -1,0 +1,20 @@
+<section class="mx-auto max-w-5xl px-6 py-16">
+    <h1 class="text-4xl font-bold tracking-tight text-zinc-900">{{ title }}</h1>
+    {{ if content }}<div class="prose prose-zinc mt-6 max-w-2xl">{{ content }}</div>{{ /if }}
+
+    {{ collection:blog paginate="9" as="posts" }}
+        <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {{ posts }}{{ partial:post-card }}{{ /posts }}
+        </div>
+
+        {{ if no_results }}<p class="mt-12 text-zinc-500">No posts yet.</p>{{ /if }}
+
+        {{ if paginate:has_pages }}
+            <nav class="mt-12 flex items-center justify-between text-sm" aria-label="Pagination">
+                {{ if paginate:prev_url }}<a href="{{ paginate:prev_url }}" class="text-indigo-600">&larr; Newer posts</a>{{ else }}<span></span>{{ /if }}
+                <span class="text-zinc-500">Page {{ paginate:current_page }} of {{ paginate:last_page }}</span>
+                {{ if paginate:next_url }}<a href="{{ paginate:next_url }}" class="text-indigo-600">Older posts &rarr;</a>{{ else }}<span></span>{{ /if }}
+            </nav>
+        {{ /if }}
+    {{ /collection:blog }}
+</section>

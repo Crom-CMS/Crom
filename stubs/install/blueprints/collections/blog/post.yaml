@@ -1,0 +1,33 @@
+title: Post
+tabs:
+  main:
+    title: Content
+    fields:
+      - handle: title
+        field:
+          type: text
+          display: Title
+          validate: [required]
+      - handle: excerpt
+        field:
+          type: textarea
+          display: Excerpt
+          instructions: A short summary shown in post lists.
+          counter: 200
+      - handle: content
+        field:
+          type: markdown
+          display: Content
+  sidebar:
+    title: Sidebar
+    fields:
+      - handle: image
+        field:
+          type: assets
+          display: Featured image
+          max_files: 1
+      - handle: tags
+        field:
+          type: terms
+          display: Tags
+          taxonomy: tags

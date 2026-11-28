@@ -1,0 +1,95 @@
+title: Settings
+tabs:
+  main:
+    display: General
+    fields:
+      - handle: site_name
+        field:
+          type: text
+          display: Site name
+          instructions: Used in the title bar, SEO tags, emails and the control panel.
+      - handle: tagline
+        field:
+          type: text
+          display: Tagline
+          localizable: true
+          instructions: Shown under the title on the home page.
+      - handle: logo
+        field:
+          type: assets
+          display: Logo (light)
+          max_files: 1
+      - handle: logo_dark
+        field:
+          type: assets
+          display: Logo (dark)
+          max_files: 1
+      - handle: favicon
+        field:
+          type: assets
+          display: Favicon
+          max_files: 1
+      - handle: footer_text
+        field:
+          type: text
+          display: Footer text
+  contact:
+    display: Contact
+    fields:
+      - handle: contact_email
+        field:
+          type: text
+          display: Contact email
+          input_type: email
+      - handle: phone
+        field:
+          type: text
+          display: Phone
+      - handle: address
+        field:
+          type: textarea
+          display: Address
+          localizable: true
+      - handle: social
+        field:
+          type: grid
+          display: Social profiles
+          add_row: Add profile
+          fields:
+            - handle: network
+              field:
+                type: select
+                display: Network
+                options:
+                  facebook: Facebook
+                  twitter: X / Twitter
+                  instagram: Instagram
+                  linkedin: LinkedIn
+                  youtube: YouTube
+                  github: GitHub
+                  other: Other
+            - handle: url
+              field:
+                type: text
+                display: URL
+                input_type: url
+  localization:
+    display: Localization
+    fields:
+      - handle: timezone
+        field:
+          type: text
+          display: Timezone
+          instructions: PHP timezone identifier, e.g. Europe/London.
+          placeholder: UTC
+      - handle: date_format
+        field:
+          type: text
+          display: Date format
+          instructions: PHP date format string.
+          placeholder: Y-m-d
+      - handle: default_locale
+        field:
+          type: text
+          display: Default locale
+          placeholder: en

@@ -1,0 +1,221 @@
+.crom-gql {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0f172a;
+  color: #e2e8f0;
+  font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.crom-gql-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #1e293b;
+  background: #111827;
+}
+.crom-gql-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+.crom-gql-token {
+  flex: 1 1 12rem;
+  min-width: 10rem;
+  border: 1px solid #334155;
+  border-radius: 0.375rem;
+  background: #0b1220;
+  color: #e2e8f0;
+  padding: 0.4rem 0.55rem;
+}
+.crom-gql-run,
+.crom-gql-docs-toggle,
+.crom-gql-docs-back {
+  border: 0;
+  border-radius: 0.375rem;
+  background: #4f46e5;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.crom-gql-docs-toggle {
+  background: #334155;
+}
+.crom-gql-docs-back {
+  background: transparent;
+  border: 1px solid #334155;
+  padding: 0.15rem 0.5rem;
+  font-size: 12px;
+}
+.crom-gql-run:hover {
+  background: #4338ca;
+}
+.crom-gql-status {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-left: auto;
+}
+.crom-gql-main {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.crom-gql-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+  flex: 1;
+  min-width: 0;
+}
+.crom-gql-docs {
+  display: none;
+  width: 18rem;
+  border-left: 1px solid #1e293b;
+  background: #0b1220;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.crom-gql-docs-open .crom-gql-docs {
+  display: flex;
+  flex-direction: column;
+}
+.crom-gql-docs-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #1e293b;
+  background: #111827;
+}
+.crom-gql-docs-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.crom-gql-docs-body {
+  padding: 0.5rem 0.75rem;
+  overflow: auto;
+  flex: 1;
+}
+.crom-gql-docs-section {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+.crom-gql-docs-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: #93c5fd;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  font: inherit;
+}
+.crom-gql-docs-link:hover {
+  color: #bfdbfe;
+  text-decoration: underline;
+}
+.crom-gql-docs-field {
+  margin-bottom: 0.4rem;
+}
+.crom-gql-docs-desc {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0.15rem 0 0.5rem;
+}
+@media (max-width: 800px) {
+  .crom-gql-panes {
+    grid-template-columns: 1fr;
+  }
+  .crom-gql-docs {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid #1e293b;
+  }
+}
+.crom-gql-left,
+.crom-gql-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid #1e293b;
+}
+.crom-gql-right {
+  border-right: 0;
+}
+.crom-gql-pane-title {
+  padding: 0.4rem 0.75rem;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  border-bottom: 1px solid #1e293b;
+  background: #111827;
+}
+.crom-gql-editor {
+  position: relative;
+  flex: 1;
+  min-height: 12rem;
+}
+.crom-gql-highlight,
+.crom-gql-query {
+  margin: 0;
+  border: 0;
+  padding: 0.75rem;
+  font: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.crom-gql-highlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #e2e8f0;
+  background: transparent;
+}
+.crom-gql-query {
+  position: absolute;
+  inset: 0;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: #e2e8f0;
+  z-index: 1;
+}
+.crom-gql-vars,
+.crom-gql-result {
+  flex: 1;
+  margin: 0;
+  border: 0;
+  resize: none;
+  padding: 0.75rem;
+  background: transparent;
+  color: inherit;
+  white-space: pre-wrap;
+  overflow: auto;
+  min-height: 8rem;
+  font: inherit;
+}
+.crom-gql-vars {
+  flex: 0 0 30%;
+  border-top: 1px solid #1e293b;
+}
+.crom-gql-result {
+  color: #a5b4fc;
+}
+.gql-keyword { color: #c084fc; }
+.gql-type { color: #67e8f9; }
+.gql-field { color: #93c5fd; }
+.gql-string { color: #86efac; }
+.gql-number { color: #fcd34d; }
+.gql-comment { color: #64748b; }
+.gql-json-key { color: #93c5fd; }
