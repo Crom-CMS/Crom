@@ -22,6 +22,13 @@ Docs: [Architecture](docs/ARCHITECTURE.md), [Deployment](docs/DEPLOYMENT.md), [S
 **New site (recommended):**
 
 ```bash
+composer global require crom/cli
+crom new my-site
+```
+
+Or without the CLI:
+
+```bash
 composer create-project crom/starter my-site
 cd my-site
 php artisan crom:make-user
