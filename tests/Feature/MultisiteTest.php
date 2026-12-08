@@ -101,6 +101,25 @@ YAML);
         ->and($loaded->get('code'))->toBe('SHARED');
 })->with('drivers');
 
+it('uses per-site route patterns', function (string $driver) {
+    useDriver($driver);
+    configureSites();
+    makeCollection('teams', ['route' => ['en' => '/team/{slug}', 'fr' => '/equipe/{slug}'], 'sites' => ['en', 'fr']]);
+
+    $en = makeEntry('teams', ['title' => 'Alex'], ['status' => 'published', 'slug' => 'alex', 'site' => 'en']);
+    $fr = makeEntry('teams', ['title' => 'Alex'], ['status' => 'published', 'slug' => 'alex', 'site' => 'fr', 'origin' => $en->id()]);
+
+    writeView('layout.crom.html', '<html lang="{{ site:lang }}"><body>{{ template_content }}</body></html>');
+    writeView('default.crom.html', '{{ title }}');
+
+    expect($en->url())->toBe('/team/alex')
+        ->and($fr->url())->toBe('/fr/equipe/alex')
+        ->and(Crom::entry($fr->id())->url())->toBe('/fr/equipe/alex');
+
+    $this->get('/fr/equipe/alex')->assertOk()->assertSee('lang="fr"', false);
+    $this->get('/fr/team/alex')->assertNotFound();
+})->with('drivers');
+
 it('queries localizations with inherited values', function () {
     configureSites();
     makeCollection('projects', ['route' => '/projects/{slug}', 'sites' => ['en', 'fr']]);

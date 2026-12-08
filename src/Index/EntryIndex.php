@@ -264,6 +264,7 @@ class EntryIndex
                 'slug' => $record['slug'],
                 'date' => $record['date'],
                 'parent' => $collection->structured() ? $parent : null,
+                'site' => $record['site'] ?? null,
                 'data' => $record['data'],
             ], $parentUri);
         };
