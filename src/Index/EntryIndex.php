@@ -45,7 +45,18 @@ class EntryIndex
      */
     public function records(string $collection): array
     {
-        return $this->load($collection)['entries'] ?? [];
+        $records = $this->load($collection)['entries'] ?? [];
+
+        // Localizations store only their overrides; queries must see inherited values.
+        foreach ($records as $id => $record) {
+            $origin = $record['origin'] ?? null;
+
+            if ($origin && isset($records[$origin])) {
+                $records[$id]['data'] = array_replace((array) $records[$origin]['data'], (array) $record['data']);
+            }
+        }
+
+        return $records;
     }
 
     /**

@@ -101,6 +101,19 @@ YAML);
         ->and($loaded->get('code'))->toBe('SHARED');
 })->with('drivers');
 
+it('queries localizations with inherited values', function () {
+    configureSites();
+    makeCollection('projects', ['route' => '/projects/{slug}', 'sites' => ['en', 'fr']]);
+
+    $en = makeEntry('projects', ['title' => 'Rebrand', 'featured' => true], ['status' => 'published', 'slug' => 'rebrand', 'site' => 'en']);
+    makeEntry('projects', ['title' => 'Refonte'], ['status' => 'published', 'slug' => 'refonte', 'site' => 'fr', 'origin' => $en->id()]);
+
+    $featured = Crom::entries('projects')->whereSite('fr')->where('featured', true)->get();
+
+    expect($featured)->toHaveCount(1)
+        ->and($featured->first()->get('title'))->toBe('Refonte');
+});
+
 it('propagates localizations when the collection asks for it', function (string $driver) {
     useDriver($driver);
     configureSites();
