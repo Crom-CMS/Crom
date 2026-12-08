@@ -66,6 +66,7 @@ abstract class AbstractEntryRepository implements EntryRepository
             'slug' => $entry->slug(),
             'date' => $entry->date(),
             'parent' => $entry->parent(),
+            'site' => $entry->site(),
             'data' => $entry->data(),
         ], $parentUri));
 

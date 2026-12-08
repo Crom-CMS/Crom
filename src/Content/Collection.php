@@ -33,11 +33,41 @@ class Collection
         return (string) ($this->config['title'] ?? ucfirst(str_replace(['_', '-'], ' ', $this->handle)));
     }
 
-    public function route(): ?string
+    /**
+     * Route pattern, optionally per site: `route: { en: '/team/{slug}', fr: '/equipe/{slug}' }`.
+     * Sites missing from the map use the default site's pattern.
+     */
+    public function route(?string $site = null): ?string
     {
         $route = $this->config['route'] ?? null;
 
+        if (is_array($route)) {
+            $route = array_filter($route, fn ($pattern) => is_string($pattern) && $pattern !== '');
+            $default = app(\Crom\Sites\Sites::class)->default()->handle();
+            $route = $route[$site ?? $default] ?? $route[$default] ?? reset($route);
+        }
+
         return is_string($route) && $route !== '' ? $route : null;
+    }
+
+    /**
+     * Asset field shown beside entry titles in the CP list: `listing: { thumbnail: photo }`.
+     */
+    public function listingThumbnail(): ?string
+    {
+        $field = is_array($this->config['listing'] ?? null) ? ($this->config['listing']['thumbnail'] ?? null) : null;
+
+        return is_string($field) && $field !== '' ? $field : null;
+    }
+
+    /**
+     * "circle" or "square" (rounded corners): `listing: { thumbnail_shape: circle }`.
+     */
+    public function listingThumbnailShape(): string
+    {
+        $shape = is_array($this->config['listing'] ?? null) ? ($this->config['listing']['thumbnail_shape'] ?? null) : null;
+
+        return $shape === 'circle' ? 'circle' : 'square';
     }
 
     public function routable(): bool

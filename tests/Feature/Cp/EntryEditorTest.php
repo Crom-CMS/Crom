@@ -198,3 +198,28 @@ it('uses a blueprint whose fields render in the editor', function () {
     expect($component->viewData('blueprint'))->toBeInstanceOf(Blueprint::class);
     $component->assertSee(__('Save draft'))->assertSee(__('Publish'))->assertSee('field-title', false);
 });
+
+it('shows a listing thumbnail beside entry titles when the collection names one', function () {
+    \Illuminate\Support\Facades\Storage::fake('public');
+    makeCollection('teams', ['title' => 'Team', 'route' => '/team/{slug}', 'listing' => ['thumbnail' => 'photo', 'thumbnail_shape' => 'circle']]);
+
+    $photo = app(\Crom\Contracts\AssetRepository::class)->upload(\Illuminate\Http\UploadedFile::fake()->image('alex.jpg', 200, 200), 'team');
+    makeEntry('teams', ['title' => 'Alex', 'photo' => $photo->path()], ['status' => 'published', 'slug' => 'alex']);
+    makeEntry('teams', ['title' => 'Sam'], ['status' => 'published', 'slug' => 'sam']);
+
+    Livewire::test(EntryList::class, ['collection' => 'teams'])
+        ->assertSee('data-crom-thumbnail', false)
+        ->assertSee('rounded-full', false)
+        ->assertSee($photo->manipulate(['w' => 64, 'h' => 64, 'fit' => 'crop']), false)
+        ->assertSee('Sam');
+
+    expect(app(\Crom\Contracts\CollectionRepository::class)->find('teams')->listingThumbnailShape())->toBe('circle');
+});
+
+it('omits listing thumbnails when the collection has none', function () {
+    makeEntry('blog', ['title' => 'Plain'], ['status' => 'published', 'slug' => 'plain']);
+
+    Livewire::test(EntryList::class, ['collection' => 'blog'])
+        ->assertSee('Plain')
+        ->assertDontSee('data-crom-thumbnail', false);
+});

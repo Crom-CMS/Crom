@@ -7,6 +7,7 @@ namespace Crom\Cp\Livewire;
 use Crom\Content\Collection;
 use Crom\Content\Entry;
 use Crom\Content\User;
+use Crom\Contracts\AssetRepository;
 use Crom\Contracts\CollectionRepository;
 use Crom\Contracts\EntryRepository;
 use Crom\Cp\UserPreferences;
@@ -214,7 +215,43 @@ class EntryList extends CpComponent
             'currentDirection' => $direction,
             'savedFilters' => $this->preferences()->filtersFor($this->userId(), $this->collection),
             'allColumns' => UserPreferences::ENTRY_COLUMNS,
+            'thumbnails' => $this->thumbnails($collection, $entries->getCollection()),
         ]);
+    }
+
+    /**
+     * Small cropped image URLs keyed by entry id, from the collection's listing thumbnail field.
+     *
+     * @param  iterable<Entry>  $entries
+     * @return array<string, string>|null null when the collection has no thumbnail field
+     */
+    private function thumbnails(Collection $collection, iterable $entries): ?array
+    {
+        $field = $collection->listingThumbnail();
+
+        if ($field === null) {
+            return null;
+        }
+
+        $assets = app(AssetRepository::class);
+        $urls = [];
+
+        foreach ($entries as $entry) {
+            $value = $entry->get($field);
+            $path = is_array($value) ? ($value[0] ?? null) : $value;
+
+            if (! is_string($path) || $path === '') {
+                continue;
+            }
+
+            $asset = $assets->find($path);
+
+            if ($asset && $asset->isImage()) {
+                $urls[(string) $entry->id()] = $asset->manipulate(['w' => 64, 'h' => 64, 'fit' => 'crop']);
+            }
+        }
+
+        return $urls;
     }
 
     /**

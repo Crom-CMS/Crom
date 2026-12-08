@@ -93,9 +93,23 @@
                         @foreach ($columns as $field)
                             <td @class(['max-w-md' => $field === 'title', 'whitespace-nowrap text-zinc-600 dark:text-zinc-400' => in_array($field, ['slug', 'date', 'updated_at', 'url'], true)])>
                                 @if ($field === 'title')
+                                    @if ($thumbnails !== null)
+                                        <div class="flex items-center gap-3">
+                                            @php($thumbShape = $collectionModel->listingThumbnailShape() === 'circle' ? 'rounded-full' : 'rounded-md')
+                                            @if (isset($thumbnails[$entry->id()]))
+                                                <img src="{{ $thumbnails[$entry->id()] }}" alt="" width="32" height="32" loading="lazy" class="h-8 w-8 shrink-0 object-cover bg-zinc-100 dark:bg-zinc-800 {{ $thumbShape }}" data-crom-thumbnail>
+                                            @else
+                                                <span class="h-8 w-8 shrink-0 bg-zinc-100 dark:bg-zinc-800 {{ $thumbShape }}" aria-hidden="true"></span>
+                                            @endif
+                                            <div class="min-w-0">
+                                    @endif
                                     <a href="{{ route('crom.entries.edit', [$collectionModel->handle(), $entry->id()]) }}" class="block truncate font-medium hover:text-accent-700">{{ $entry->title() }}</a>
                                     @if ($entry->url() && ! in_array('url', $columns, true))
                                         <span class="block truncate font-mono text-xs text-zinc-400">{{ $entry->url() }}</span>
+                                    @endif
+                                    @if ($thumbnails !== null)
+                                            </div>
+                                        </div>
                                     @endif
                                 @elseif ($field === 'status')
                                     <x-crom::status :status="$entry->displayStatus()" />

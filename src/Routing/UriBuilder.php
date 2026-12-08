@@ -14,11 +14,11 @@ use Illuminate\Support\Carbon;
 class UriBuilder
 {
     /**
-     * @param  array{slug?: ?string, date?: mixed, id?: ?string, parent?: ?string, data?: array}  $attributes
+     * @param  array{slug?: ?string, date?: mixed, id?: ?string, parent?: ?string, site?: ?string, data?: array}  $attributes
      */
     public function build(Collection $collection, array $attributes, ?string $parentUri = null): ?string
     {
-        $route = $collection->route();
+        $route = $collection->route($attributes['site'] ?? null);
         $slug = (string) ($attributes['slug'] ?? '');
 
         if ($route === null || $slug === '') {
