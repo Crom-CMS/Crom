@@ -50,6 +50,26 @@ class Collection
         return is_string($route) && $route !== '' ? $route : null;
     }
 
+    /**
+     * Asset field shown beside entry titles in the CP list: `listing: { thumbnail: photo }`.
+     */
+    public function listingThumbnail(): ?string
+    {
+        $field = is_array($this->config['listing'] ?? null) ? ($this->config['listing']['thumbnail'] ?? null) : null;
+
+        return is_string($field) && $field !== '' ? $field : null;
+    }
+
+    /**
+     * "circle" or "square" (rounded corners): `listing: { thumbnail_shape: circle }`.
+     */
+    public function listingThumbnailShape(): string
+    {
+        $shape = is_array($this->config['listing'] ?? null) ? ($this->config['listing']['thumbnail_shape'] ?? null) : null;
+
+        return $shape === 'circle' ? 'circle' : 'square';
+    }
+
     public function routable(): bool
     {
         return $this->route() !== null;
