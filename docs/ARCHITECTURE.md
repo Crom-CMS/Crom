@@ -115,6 +115,7 @@ A small compiler pipeline with no `eval`:
 - `RevisionManager` + `RevisionRepository` (file or database). Snapshots are site-scoped under `{collection}/{site}/{entry-id}/`.
 - Published edits go to a working copy until publish; `PublishScheduled` runs from the scheduler and lazily on front-end requests.
 - Optional collection `workflow: review` adds `in_review` and reviewer notifications.
+- Optional collection `listing: { thumbnail: photo, thumbnail_shape: circle }` shows an asset field as a 32px thumbnail beside titles in the CP entry list (`thumbnail_shape`: `circle` or `square`, the default).
 
 ## Search
 

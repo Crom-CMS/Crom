@@ -9,23 +9,27 @@ use Illuminate\Support\Carbon;
 
 /**
  * Computes entry URIs from a collection route pattern such as "/blog/{slug}"
- * or "/{parent_uri}/{slug}". The root "home" page of a structured collection is "/".
+ * or "/{parent_uri}/{slug}". The homepage of a structured collection is "/":
+ * the entry chosen as the root page, or otherwise the top-level slug "home".
  */
 class UriBuilder
 {
     /**
-     * @param  array{slug?: ?string, date?: mixed, id?: ?string, parent?: ?string, data?: array}  $attributes
+     * @param  array{slug?: ?string, date?: mixed, id?: ?string, parent?: ?string, site?: ?string, data?: array}  $attributes
      */
     public function build(Collection $collection, array $attributes, ?string $parentUri = null): ?string
     {
-        $route = $collection->route();
+        $route = $collection->route($attributes['site'] ?? null);
         $slug = (string) ($attributes['slug'] ?? '');
 
         if ($route === null || $slug === '') {
             return null;
         }
 
-        if ($collection->structured() && empty($attributes['parent']) && $slug === 'home') {
+        $id = isset($attributes['id']) && is_scalar($attributes['id']) ? (string) $attributes['id'] : null;
+        $site = isset($attributes['site']) && is_scalar($attributes['site']) ? (string) $attributes['site'] : null;
+
+        if ($collection->structured() && empty($attributes['parent']) && $collection->isHomepage($id, $slug, $site)) {
             return '/';
         }
 

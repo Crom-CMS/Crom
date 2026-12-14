@@ -35,7 +35,7 @@ class FrontMatter
 
     public static function compose(array $data, string $body): string
     {
-        $yaml = $data === [] ? '' : Yaml::dump($data);
+        $yaml = $data === [] ? '' : rtrim(Yaml::dump($data), "\n")."\n";
         $body = rtrim($body)."\n";
 
         return "---\n{$yaml}---\n".($body === "\n" ? '' : $body);

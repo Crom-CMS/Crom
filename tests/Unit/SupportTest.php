@@ -16,6 +16,12 @@ it('parses and composes front matter', function () {
         ->and($body)->toBe("Body **text**\n");
 });
 
+it('keeps the closing delimiter off a trailing multi-line value', function () {
+    $doc = FrontMatter::compose(['title' => 'Hello', 'description' => "Line one\n\nLine two"], '');
+
+    expect(FrontMatter::parse($doc)[0]['description'])->toBe("Line one\n\nLine two");
+});
+
 it('handles documents without front matter', function () {
     expect(FrontMatter::parse('Just text'))->toBe([[], 'Just text']);
 });

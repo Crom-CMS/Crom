@@ -45,7 +45,18 @@ class EntryIndex
      */
     public function records(string $collection): array
     {
-        return $this->load($collection)['entries'] ?? [];
+        $records = $this->load($collection)['entries'] ?? [];
+
+        // Localizations store only their overrides; queries must see inherited values.
+        foreach ($records as $id => $record) {
+            $origin = $record['origin'] ?? null;
+
+            if ($origin && isset($records[$origin])) {
+                $records[$id]['data'] = array_replace((array) $records[$origin]['data'], (array) $record['data']);
+            }
+        }
+
+        return $records;
     }
 
     /**
@@ -114,6 +125,13 @@ class EntryIndex
         $index['files'][$record['path']] = (int) filemtime($record['path']);
 
         $this->store($handle, $index);
+    }
+
+    public function forgetCollection(string $collection): void
+    {
+        unset($this->loaded[$collection]);
+        $this->uriMap = null;
+        $this->cacheStore()->forget($this->key($collection));
     }
 
     public function forget(string $collection, string $id): void
@@ -253,6 +271,7 @@ class EntryIndex
                 'slug' => $record['slug'],
                 'date' => $record['date'],
                 'parent' => $collection->structured() ? $parent : null,
+                'site' => $record['site'] ?? null,
                 'data' => $record['data'],
             ], $parentUri);
         };

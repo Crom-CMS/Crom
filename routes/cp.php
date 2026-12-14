@@ -64,6 +64,10 @@ Route::prefix(config('crom.cp.route', 'crom'))
             Route::post('site', SiteController::class)->name('site');
 
             Route::get('collections', [CollectionsController::class, 'index'])->name('collections.index');
+            Route::post('collections', [CollectionsController::class, 'store'])->name('collections.store');
+            Route::put('collections/{collection}', [CollectionsController::class, 'update'])->name('collections.update');
+            Route::delete('collections/{collection}', [CollectionsController::class, 'destroy'])->name('collections.destroy');
+            Route::post('collections/{collection}/home', [CollectionsController::class, 'setHome'])->name('collections.home');
             Route::get('collections/{collection}', [CollectionsController::class, 'show'])->name('collections.show');
             Route::get('collections/{collection}/translations', TranslationsController::class)->name('collections.translations');
             Route::post('collections/{collection}/tree', [CollectionsController::class, 'saveTree'])->name('collections.tree');

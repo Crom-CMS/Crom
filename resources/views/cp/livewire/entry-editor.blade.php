@@ -129,7 +129,7 @@
                     @include('crom::cp.partials.fields', ['fields' => $sidebar->fields(), 'sidebar' => true])
                 @endif
 
-                @if ($collectionModel->structured())
+                @if ($collectionModel->structured() && ! $isHomepage)
                     <div class="space-y-1.5">
                         <label for="field-parent" class="label">{{ __('Parent page') }}</label>
                         <select id="field-parent" wire:model="parent" class="input">
@@ -138,6 +138,22 @@
                                 <option value="{{ $id }}">{{ $label }}</option>
                             @endforeach
                         </select>
+                    </div>
+                @endif
+
+                @if ($collectionModel->expectsRoot() && $collectionModel->structured() && ! $isNew)
+                    <div class="space-y-2 border-t border-zinc-100 pt-4">
+                        @if ($isHomepage)
+                            <p class="flex items-center gap-2 text-sm font-medium text-accent-800">
+                                <x-crom::icon name="home" class="h-4 w-4" /> {{ __('Homepage') }}
+                            </p>
+                            <p class="help">{{ __('This page is served at /.') }}</p>
+                        @else
+                            <button type="button" wire:click="setHomepage" wire:confirm="{{ __('Set this page as the homepage? It will be served at /.') }}" class="btn btn-secondary btn-sm w-full">
+                                <x-crom::icon name="home" class="h-4 w-4" /> {{ __('Set as homepage') }}
+                            </button>
+                            <p class="help">{{ __('The homepage is the one page served at /.') }}</p>
+                        @endif
                     </div>
                 @endif
 

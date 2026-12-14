@@ -13,7 +13,7 @@ It's built for ordinary hosting:
 
 - PHP **8.2, 8.3 or 8.4** with `fileinfo` (plus `mbstring`, `gd`, `intl`, `zip` recommended)
 - Laravel **11 or 12**
-- Package version **1.0.1**
+- Package version **1.0.2**
 
 Docs: [Architecture](docs/ARCHITECTURE.md), [Deployment](docs/DEPLOYMENT.md), [Security](docs/SECURITY.md), [Performance](docs/PERFORMANCE.md), [Upgrading](docs/UPGRADING.md). License: [MIT](LICENSE). Privacy: [PRIVACY.md](PRIVACY.md).
 

@@ -7,6 +7,7 @@ namespace Crom\Content;
 use Crom\Contracts\CollectionRepository;
 use Crom\Contracts\EntryQuery;
 use Crom\Contracts\EntryRepository;
+use Crom\Sites\Sites;
 
 /**
  * A collection definition (blog, pages, ...). Loaded from content/collections/{handle}.yaml.
@@ -33,11 +34,41 @@ class Collection
         return (string) ($this->config['title'] ?? ucfirst(str_replace(['_', '-'], ' ', $this->handle)));
     }
 
-    public function route(): ?string
+    /**
+     * Route pattern, optionally per site: `route: { en: '/team/{slug}', fr: '/equipe/{slug}' }`.
+     * Sites missing from the map use the default site's pattern.
+     */
+    public function route(?string $site = null): ?string
     {
         $route = $this->config['route'] ?? null;
 
+        if (is_array($route)) {
+            $route = array_filter($route, fn ($pattern) => is_string($pattern) && $pattern !== '');
+            $default = app(Sites::class)->default()->handle();
+            $route = $route[$site ?? $default] ?? $route[$default] ?? reset($route);
+        }
+
         return is_string($route) && $route !== '' ? $route : null;
+    }
+
+    /**
+     * Asset field shown beside entry titles in the CP list: `listing: { thumbnail: photo }`.
+     */
+    public function listingThumbnail(): ?string
+    {
+        $field = is_array($this->config['listing'] ?? null) ? ($this->config['listing']['thumbnail'] ?? null) : null;
+
+        return is_string($field) && $field !== '' ? $field : null;
+    }
+
+    /**
+     * "circle" or "square" (rounded corners): `listing: { thumbnail_shape: circle }`.
+     */
+    public function listingThumbnailShape(): string
+    {
+        $shape = is_array($this->config['listing'] ?? null) ? ($this->config['listing']['thumbnail_shape'] ?? null) : null;
+
+        return $shape === 'circle' ? 'circle' : 'square';
     }
 
     public function routable(): bool
@@ -56,6 +87,55 @@ class Collection
     }
 
     /**
+     * The collection has a homepage at "/". A structured collection named pages does, unless configured otherwise.
+     */
+    public function expectsRoot(): bool
+    {
+        if (array_key_exists('root', $this->config)) {
+            return (bool) $this->config['root'];
+        }
+
+        return $this->handle === 'pages' && $this->structured();
+    }
+
+    /**
+     * Entry chosen as the homepage for a site. Null means the top-level "home" slug is the homepage.
+     */
+    public function homeEntryId(?string $site = null): ?string
+    {
+        $home = $this->config['home'] ?? null;
+
+        if (is_string($home) && $home !== '') {
+            return $home;
+        }
+
+        if (! is_array($home)) {
+            return null;
+        }
+
+        $site ??= app(Sites::class)->default()->handle();
+        $id = $home[$site] ?? null;
+
+        return is_string($id) && $id !== '' ? $id : null;
+    }
+
+    /**
+     * Whether this entry is served at "/". An explicit choice wins over the "home" slug.
+     */
+    public function isHomepage(?string $entryId, ?string $slug, ?string $site = null): bool
+    {
+        if ($this->expectsRoot()) {
+            $designated = $this->homeEntryId($site);
+
+            if ($designated !== null) {
+                return $entryId !== null && $entryId !== '' && $designated === $entryId;
+            }
+        }
+
+        return $slug === 'home';
+    }
+
+    /**
      * Site handles this collection is available on (empty = every configured site).
      *
      * @return list<string>
@@ -65,7 +145,7 @@ class Collection
         $sites = $this->config['sites'] ?? null;
 
         if (! is_array($sites) || $sites === []) {
-            return app(\Crom\Sites\Sites::class)->all()->keys()->values()->all();
+            return app(Sites::class)->all()->keys()->values()->all();
         }
 
         return array_values(array_map('strval', $sites));
@@ -158,6 +238,13 @@ class Collection
     public function set(string $key, mixed $value): static
     {
         data_set($this->config, $key, $value);
+
+        return $this;
+    }
+
+    public function forget(string $key): static
+    {
+        unset($this->config[$key]);
 
         return $this;
     }

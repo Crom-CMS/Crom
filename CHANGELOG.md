@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2 — 2026-12-14
+
+### Added
+- Create, configure, and delete collections in the control panel. Deleting a collection removes its entries and keeps its blueprints.
+- A collection named `pages` is the site page tree: ordered, nested, and served with a homepage at `/`.
+- Choose which entry is the homepage. Each site can have its own. The top-level `home` slug stays at `/` until one is chosen.
+
+### Changed
+- Optional listing thumbnails beside entry titles in the control panel.
+- Collection routes can differ per site.
+
+### Fixed
+- Trailing multi-line YAML front matter, and inherited values in entry queries.
+
 ## 1.0.1 — 2026-11-28
 
 ### Security

@@ -9,6 +9,7 @@ use Crom\Contracts\CollectionRepository;
 use Crom\Support\Files;
 use Crom\Support\Yaml;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\File;
 
 /**
  * Collection definitions stored as content/collections/{handle}.yaml.
@@ -58,7 +59,15 @@ class FileCollectionRepository implements CollectionRepository
 
     public function delete(ContentCollection $collection): void
     {
-        Files::delete($this->directory().'/'.Files::safeHandle($collection->handle()).'.yaml');
+        $handle = Files::safeHandle($collection->handle());
+        Files::delete($this->directory().'/'.$handle.'.yaml');
+
+        $entries = $this->directory().'/'.$handle;
+
+        if (is_dir($entries)) {
+            File::deleteDirectory($entries);
+        }
+
         $this->collections = null;
     }
 

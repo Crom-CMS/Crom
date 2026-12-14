@@ -6,7 +6,9 @@ namespace Crom\Cp\Livewire;
 
 use Crom\Content\Collection;
 use Crom\Content\Entry;
+use Crom\Content\Homepage;
 use Crom\Content\User;
+use Crom\Contracts\AssetRepository;
 use Crom\Contracts\CollectionRepository;
 use Crom\Contracts\EntryRepository;
 use Crom\Cp\UserPreferences;
@@ -189,6 +191,19 @@ class EntryList extends CpComponent
         $this->toast(trans_choice('{1} :count entry updated.|[2,*] :count entries updated.', $count, ['count' => $count]));
     }
 
+    public function setHomepage(string $id): void
+    {
+        $this->authorizeAbility('collections.'.$this->collection.'.edit');
+        $collection = $this->collectionModel();
+        abort_unless($collection->expectsRoot() && $collection->structured(), 404);
+
+        $entry = app(EntryRepository::class)->find($id);
+        abort_unless($entry && $entry->collectionHandle() === $this->collection, 404);
+
+        app(Homepage::class)->assign($collection, $entry);
+        $this->toast(__('Homepage updated.'));
+    }
+
     public function render(): View
     {
         $collection = $this->collectionModel();
@@ -206,15 +221,54 @@ class EntryList extends CpComponent
         }
 
         $entries = $query->orderBy($sort, $direction)->paginate($this->perPage, $this->getPage());
+        $user = Auth::guard('crom')->user();
 
         return view('crom::cp.livewire.entry-list', [
             'collectionModel' => $collection,
+            'canSetHomepage' => $collection->expectsRoot() && $collection->structured()
+                && $user instanceof User && $user->can('collections.'.$collection->handle().'.edit'),
             'entries' => $entries,
             'currentSort' => $sort,
             'currentDirection' => $direction,
             'savedFilters' => $this->preferences()->filtersFor($this->userId(), $this->collection),
             'allColumns' => UserPreferences::ENTRY_COLUMNS,
+            'thumbnails' => $this->thumbnails($collection, $entries->getCollection()),
         ]);
+    }
+
+    /**
+     * Small cropped image URLs keyed by entry id, from the collection's listing thumbnail field.
+     *
+     * @param  iterable<Entry>  $entries
+     * @return array<string, string>|null null when the collection has no thumbnail field
+     */
+    private function thumbnails(Collection $collection, iterable $entries): ?array
+    {
+        $field = $collection->listingThumbnail();
+
+        if ($field === null) {
+            return null;
+        }
+
+        $assets = app(AssetRepository::class);
+        $urls = [];
+
+        foreach ($entries as $entry) {
+            $value = $entry->get($field);
+            $path = is_array($value) ? ($value[0] ?? null) : $value;
+
+            if (! is_string($path) || $path === '') {
+                continue;
+            }
+
+            $asset = $assets->find($path);
+
+            if ($asset && $asset->isImage()) {
+                $urls[(string) $entry->id()] = $asset->manipulate(['w' => 64, 'h' => 64, 'fit' => 'crop']);
+            }
+        }
+
+        return $urls;
     }
 
     /**

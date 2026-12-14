@@ -129,18 +129,31 @@ class DatabaseEntryRepository extends AbstractEntryRepository
                     'slug' => $row->slug,
                     'date' => $row->date,
                     'parent' => $row->parent_id,
+                    'site' => $row->site ?? null,
                     'data' => json_decode((string) $row->data, true) ?: [],
                 ], $parentUri);
             };
 
+            $updates = [];
+
             foreach ($rows as $id => $row) {
                 $uri = $resolve((string) $id);
+                $count++;
 
                 if ($uri !== $row->uri) {
-                    $this->table()->where('id', $id)->update(['uri' => $uri]);
+                    $updates[(string) $id] = $uri;
+                }
+            }
+
+            // Free URIs that are about to be reused (the homepage moving from one entry to another).
+            if ($updates !== []) {
+                foreach (array_keys($updates) as $id) {
+                    $this->table()->where('id', $id)->update(['uri' => null]);
                 }
 
-                $count++;
+                foreach ($updates as $id => $uri) {
+                    $this->table()->where('id', $id)->update(['uri' => $uri]);
+                }
             }
         }
 
