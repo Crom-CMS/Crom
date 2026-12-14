@@ -127,6 +127,13 @@ class EntryIndex
         $this->store($handle, $index);
     }
 
+    public function forgetCollection(string $collection): void
+    {
+        unset($this->loaded[$collection]);
+        $this->uriMap = null;
+        $this->cacheStore()->forget($this->key($collection));
+    }
+
     public function forget(string $collection, string $id): void
     {
         $index = $this->load($collection);

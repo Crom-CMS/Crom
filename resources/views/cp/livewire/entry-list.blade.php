@@ -104,8 +104,14 @@
                                             <div class="min-w-0">
                                     @endif
                                     <a href="{{ route('crom.entries.edit', [$collectionModel->handle(), $entry->id()]) }}" class="block truncate font-medium hover:text-accent-700">{{ $entry->title() }}</a>
+                                    @if ($entry->uri() === '/')
+                                        <span class="badge badge-published mt-1">{{ __('Homepage') }}</span>
+                                    @endif
                                     @if ($entry->url() && ! in_array('url', $columns, true))
                                         <span class="block truncate font-mono text-xs text-zinc-400">{{ $entry->url() }}</span>
+                                    @endif
+                                    @if ($canSetHomepage && $entry->uri() !== '/')
+                                        <button type="button" wire:click="setHomepage('{{ $entry->id() }}')" wire:confirm="{{ __('Set this page as the homepage? It will be served at /.') }}" class="mt-1 text-xs font-medium text-accent-700 hover:underline">{{ __('Set as homepage') }}</button>
                                     @endif
                                     @if ($thumbnails !== null)
                                             </div>

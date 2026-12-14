@@ -2,7 +2,7 @@
     "name": "crom/crom",
     "description": "Crom: a flat-file-first CMS for Laravel.",
     "type": "library",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
     "keywords": ["laravel", "cms", "flat-file", "control-panel"],
     "homepage": "https://github.com/Crom-CMS/Crom",

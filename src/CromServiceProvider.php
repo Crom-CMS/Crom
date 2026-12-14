@@ -13,6 +13,7 @@ use Crom\Api\OpenApiGenerator;
 use Crom\Api\ResponseCache;
 use Crom\Api\Serializer;
 use Crom\Backup\BackupManager;
+use Crom\Content\Homepage;
 use Crom\Contracts\ApiTokenRepository;
 use Crom\Contracts\AssetRepository;
 use Crom\Contracts\CollectionRepository;
@@ -342,6 +343,7 @@ class CromServiceProvider extends ServiceProvider
 
         Event::listen(Events\EntrySaved::class, [UpdateSearchIndex::class, 'handleEntrySaved']);
         Event::listen(Events\EntryDeleted::class, [UpdateSearchIndex::class, 'handleEntryDeleted']);
+        Event::listen(Events\EntryDeleted::class, [Homepage::class, 'released']);
         Event::listen(Events\TermSaved::class, [UpdateSearchIndex::class, 'handleTermSaved']);
         Event::listen(Events\TermDeleted::class, [UpdateSearchIndex::class, 'handleTermDeleted']);
         Event::listen(Events\ResourceSaved::class, [UpdateSearchIndex::class, 'handleResourceSaved']);

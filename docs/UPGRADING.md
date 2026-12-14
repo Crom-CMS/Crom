@@ -1,5 +1,10 @@
 # Upgrading
 
+## To 1.0.2
+
+- No breaking changes. `composer update crom/crom` installs `1.0.2`.
+- Existing `pages` collections keep the `home` slug as the homepage until you choose another entry.
+
 ## To 1.0.1
 
 - Prefer `Authorization: Bearer` for API/GraphQL tokens. Query-string `?api_token=` is **disabled by default**; set `CROM_API_ACCEPT_QUERY_TOKEN=true` only if you must keep legacy clients.

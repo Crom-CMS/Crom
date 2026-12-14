@@ -6,6 +6,7 @@ namespace Crom\Cp\Livewire;
 
 use Crom\Content\Collection;
 use Crom\Content\Entry;
+use Crom\Content\Homepage;
 use Crom\Content\User;
 use Crom\Contracts\AssetRepository;
 use Crom\Contracts\CollectionRepository;
@@ -190,6 +191,19 @@ class EntryList extends CpComponent
         $this->toast(trans_choice('{1} :count entry updated.|[2,*] :count entries updated.', $count, ['count' => $count]));
     }
 
+    public function setHomepage(string $id): void
+    {
+        $this->authorizeAbility('collections.'.$this->collection.'.edit');
+        $collection = $this->collectionModel();
+        abort_unless($collection->expectsRoot() && $collection->structured(), 404);
+
+        $entry = app(EntryRepository::class)->find($id);
+        abort_unless($entry && $entry->collectionHandle() === $this->collection, 404);
+
+        app(Homepage::class)->assign($collection, $entry);
+        $this->toast(__('Homepage updated.'));
+    }
+
     public function render(): View
     {
         $collection = $this->collectionModel();
@@ -207,9 +221,12 @@ class EntryList extends CpComponent
         }
 
         $entries = $query->orderBy($sort, $direction)->paginate($this->perPage, $this->getPage());
+        $user = Auth::guard('crom')->user();
 
         return view('crom::cp.livewire.entry-list', [
             'collectionModel' => $collection,
+            'canSetHomepage' => $collection->expectsRoot() && $collection->structured()
+                && $user instanceof User && $user->can('collections.'.$collection->handle().'.edit'),
             'entries' => $entries,
             'currentSort' => $sort,
             'currentDirection' => $direction,

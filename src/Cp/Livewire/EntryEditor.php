@@ -8,17 +8,20 @@ use Crom\Blueprints\Blueprint;
 use Crom\Blueprints\BlueprintRepository;
 use Crom\Content\Collection;
 use Crom\Content\Entry;
+use Crom\Content\Homepage;
 use Crom\Content\User;
 use Crom\Contracts\CollectionRepository;
 use Crom\Contracts\EntryRepository;
 use Crom\Contracts\UserRepository;
 use Crom\Cp\Livewire\Concerns\HasBlueprintForm;
 use Crom\Cp\Support\EntryTree;
+use Crom\Revisions\ReviewRequestedMail;
 use Crom\Revisions\Revision;
 use Crom\Revisions\RevisionManager;
-use Crom\Revisions\ReviewRequestedMail;
 use Crom\Seo\Redirect;
 use Crom\Seo\RedirectRepository;
+use Crom\Seo\SocialImage\SocialImageService;
+use Crom\Sites\Sites;
 use Crom\View\PageRenderer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -87,7 +90,7 @@ class EntryEditor extends CpComponent
             ->handle();
 
         $this->revisionsEnabled = app(RevisionManager::class)->enabledFor(
-            $entry ?? Entry::make($collection)->setSite(app(\Crom\Sites\Sites::class)->current()->handle())
+            $entry ?? Entry::make($collection)->setSite(app(Sites::class)->current()->handle())
         );
         $this->reviewWorkflow = $model->usesReviewWorkflow();
 
@@ -267,6 +270,18 @@ class EntryEditor extends CpComponent
         $this->redirectRoute('crom.collections.show', $this->collection);
     }
 
+    public function setHomepage(): void
+    {
+        $this->authorizeAbility('collections.'.$this->collection.'.edit');
+        $entry = $this->entry();
+        $collection = $this->collectionModel();
+        abort_unless($entry && $collection->expectsRoot() && $collection->structured(), 404);
+
+        app(Homepage::class)->assign($collection, $entry);
+        $this->parent = null;
+        $this->toast(__('This page is now the homepage.'));
+    }
+
     /**
      * Render the current form values as HTML for the in-CP live preview pane (unsaved OK).
      */
@@ -316,8 +331,8 @@ class EntryEditor extends CpComponent
 
         $localizations = [];
 
-        if ($entry && app(\Crom\Sites\Sites::class)->enabled()) {
-            foreach (app(\Crom\Sites\Sites::class)->all() as $site) {
+        if ($entry && app(Sites::class)->enabled()) {
+            foreach (app(Sites::class)->all() as $site) {
                 $loc = $entry->localization($site->handle());
                 $localizations[] = [
                     'handle' => $site->handle(),
@@ -367,8 +382,8 @@ class EntryEditor extends CpComponent
         }
 
         $ogPreviewUrl = null;
-        if ($entry && app(\Crom\Seo\SocialImage\SocialImageService::class)->enabled()) {
-            $ogPreviewUrl = app(\Crom\Seo\SocialImage\SocialImageService::class)->entryUrl($entry).'?v='.($entry->updatedAt()?->timestamp ?? time());
+        if ($entry && app(SocialImageService::class)->enabled()) {
+            $ogPreviewUrl = app(SocialImageService::class)->entryUrl($entry).'?v='.($entry->updatedAt()?->timestamp ?? time());
         }
 
         return view('crom::cp.livewire.entry-editor', [
@@ -376,6 +391,7 @@ class EntryEditor extends CpComponent
             'collectionModel' => $collection,
             'entry' => $entry,
             'parentOptions' => $collection->structured() ? $this->parentOptions($collection) : [],
+            'isHomepage' => $entry !== null && $entry->uri() === '/',
             'previewUrl' => $entry?->url() ? $entry->url().($entry->published() ? '' : '?preview=1') : null,
             'ogPreviewUrl' => $ogPreviewUrl,
             'localizations' => $localizations,
@@ -393,7 +409,7 @@ class EntryEditor extends CpComponent
         $this->authorizeAbility('collections.'.$this->collection.'.create');
         $entry = $this->entry();
         abort_unless($entry && ! $entry->originId(), 404);
-        abort_unless(app(\Crom\Sites\Sites::class)->find($site), 404);
+        abort_unless(app(Sites::class)->find($site), 404);
 
         if ($existing = $entry->localization($site)) {
             $this->redirectRoute('crom.entries.edit', [$this->collection, $existing->id()]);
@@ -435,7 +451,7 @@ class EntryEditor extends CpComponent
         }
 
         $entry = ($this->entryId ? $this->entry() : null) ?? Entry::make($collection->handle())
-            ->setSite(app(\Crom\Sites\Sites::class)->current()->handle());
+            ->setSite(app(Sites::class)->current()->handle());
         $isNew = $entry->id() === null;
         $previousUri = (! $isNew && $entry->published()) ? $entry->url() : null;
         $wasPublished = ! $isNew && $entry->published();
@@ -474,11 +490,21 @@ class EntryEditor extends CpComponent
             $data = $stored;
         }
 
+        $parent = null;
+
+        if ($collection->structured()) {
+            $parent = $this->parent ?: null;
+
+            if (! $isNew && $collection->homeEntryId($entry->site()) === $entry->id()) {
+                $parent = null;
+            }
+        }
+
         $snapshot = [
             'slug' => $slug ?: $entry->slug(),
             'status' => $status,
             'date' => $collection->dated() ? ($date ?: Carbon::now()->startOfDay()->format('Y-m-d')) : ($entry->date()?->format('Y-m-d H:i')),
-            'parent' => $collection->structured() ? ($this->parent ?: null) : null,
+            'parent' => $parent,
             'order' => $entry->order(),
             'blueprint' => $this->blueprintHandle,
             'data' => $data,
@@ -511,7 +537,7 @@ class EntryEditor extends CpComponent
         }
 
         if ($collection->structured()) {
-            $entry->setParent($this->parent ?: null);
+            $entry->setParent($parent);
         }
 
         try {
@@ -612,7 +638,7 @@ class EntryEditor extends CpComponent
         }
 
         $entry = $this->entryId ? $this->entry() : null;
-        $site = $entry?->site() ?? app(\Crom\Sites\Sites::class)->current()->handle();
+        $site = $entry?->site() ?? app(Sites::class)->current()->handle();
 
         $match = app(EntryRepository::class)->query()
             ->whereSite($site)

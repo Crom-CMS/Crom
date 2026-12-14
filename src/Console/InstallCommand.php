@@ -16,11 +16,13 @@ use Crom\Contracts\FormRepository;
 use Crom\Contracts\GlobalRepository;
 use Crom\Contracts\GroupRepository;
 use Crom\Contracts\MenuRepository;
+use Crom\Contracts\SettingsRepository;
 use Crom\Contracts\TaxonomyRepository;
 use Crom\Contracts\TermRepository;
 use Crom\Contracts\UserRepository;
 use Crom\Forms\Form;
 use Crom\Navigation\Menu;
+use Crom\Settings\Settings;
 use Crom\Stores\Drivers;
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
@@ -154,6 +156,7 @@ class InstallCommand extends Command
             'title' => 'Pages',
             'route' => '/{parent_uri}/{slug}',
             'structured' => true,
+            'root' => true,
             'blueprints' => ['page'],
         ])->save();
 
@@ -184,9 +187,9 @@ class InstallCommand extends Command
                 ->save();
         }
 
-        $settings = app(\Crom\Settings\Settings::class);
+        $settings = app(Settings::class);
         foreach (['email', 'maintenance', 'cp', 'advanced'] as $bag) {
-            if (app(\Crom\Contracts\SettingsRepository::class)->get($bag) === []) {
+            if (app(SettingsRepository::class)->get($bag) === []) {
                 $settings->saveBag($bag, $settings->defaults($bag));
             }
         }

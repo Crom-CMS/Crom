@@ -57,8 +57,10 @@ class EntryTree
                     continue;
                 }
 
-                if ($entry->parent() !== $parent || $entry->order() !== $index + 1) {
-                    $entry->setParent($parent)->setOrder($index + 1);
+                $nextParent = $collection->homeEntryId($entry->site()) === $entry->id() ? null : $parent;
+
+                if ($entry->parent() !== $nextParent || $entry->order() !== $index + 1) {
+                    $entry->setParent($nextParent)->setOrder($index + 1);
                     $this->entries->save($entry);
                     $saved++;
                 }

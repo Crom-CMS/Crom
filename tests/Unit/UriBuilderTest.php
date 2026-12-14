@@ -17,5 +17,7 @@ it('builds uris from route patterns', function (array $config, array $attributes
     'child page' => [['route' => '/{parent_uri}/{slug}', 'structured' => true], ['slug' => 'team', 'parent' => 'p'], '/about', '/about/team'],
     'home' => [['route' => '/{parent_uri}/{slug}', 'structured' => true], ['slug' => 'home'], null, '/'],
     'child of home' => [['route' => '/{parent_uri}/{slug}', 'structured' => true], ['slug' => 'x', 'parent' => 'h'], '/', '/x'],
+    'chosen homepage' => [['route' => '/{parent_uri}/{slug}', 'structured' => true, 'root' => true, 'home' => ['default' => 'about']], ['id' => 'about', 'slug' => 'about', 'site' => 'default'], null, '/'],
+    'slug home yields when another page is chosen' => [['route' => '/{parent_uri}/{slug}', 'structured' => true, 'root' => true, 'home' => ['default' => 'about']], ['id' => 'home', 'slug' => 'home', 'site' => 'default'], null, '/home'],
     'data field' => [['route' => '/{category}/{slug}'], ['slug' => 'x', 'data' => ['category' => 'tech']], null, '/tech/x'],
 ]);
